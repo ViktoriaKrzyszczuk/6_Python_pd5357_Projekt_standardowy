@@ -1,0 +1,262 @@
+
+OPIS PROGRAMU
+
+TEMAT PROJEKTU
+
+Analiza sekwencji DNA zapisanych w pliku FASTA z wykorzystaniem języka Python.
+
+WPROWADZENIE
+
+Program został przygotowany do analizy sekwencji DNA zapisanych w pliku FASTA.
+
+Jego zadaniem jest wczytanie sekwencji z pliku, sprawdzenie ich poprawności, usunięcie błędnych danych i duplikatów, a następnie obliczenie podstawowych parametrów, takich jak długość sekwencji oraz zawartość GC.
+
+Wyniki analizy są zapisywane w tabeli DataFrame i przedstawiane za pomocą wykresów.
+
+
+---
+
+1. IMPORT BIBLIOTEK
+
+---
+
+Na początku programu importowane są biblioteki:
+
+pandas
+matplotlib
+
+Biblioteka pandas pozwala tworzyć tabele danych nazywane DataFrame, które można porównać do arkusza Excel.
+
+Biblioteka matplotlib służy do rysowania wykresów.
+
+Dzięki tym bibliotekom program może analizować dane i przedstawiać wyniki w czytelnej formie.
+
+---
+
+2. FUNKCJA oblicz_gc()
+
+---
+
+Funkcja oblicza procentową zawartość nukleotydów G i C w sekwencji DNA.
+
+Najpierw program liczy ile razy w sekwencji występuje litera (zasada) G oraz litera (zasada) C.
+
+Następnie dodaje te wartości do siebie.
+
+Potem oblicza jaki procent całej sekwencji stanowią nukleotydy G i C.
+
+Przykład:
+
+Sekwencja:
+ATGCGC
+
+G = 2
+C = 2
+
+Razem G+C = 4
+
+Długość sekwencji = 6
+
+GC% = 4/6 × 100 = 66,67%
+
+Wynik jest zaokrąglany do dwóch miejsc po przecinku.
+
+---
+
+3. FUNKCJA czy_poprawna_sekwencja()
+
+---
+
+Ta funkcja sprawdza czy sekwencja DNA jest poprawna.
+
+Poprawna sekwencja może zawierać wyłącznie litery:
+
+A
+T
+G
+C
+
+Jeżeli pojawią się inne znaki, na przykład:
+
+X
+B
+1
+2
+3
+
+to taka sekwencja zostaje uznana za błędną.
+
+Dzięki temu program nie analizuje nieprawidłowych danych.
+
+---
+
+4. FUNKCJA wczytaj_fasta()
+
+---
+
+Ta funkcja odczytuje dane z pliku sekwencje.txt.
+
+Plik zapisany jest w formacie FASTA (format tekstowy do zapisu sekwencji).
+
+Przykład:
+
+> seq_1
+> ATGCGTACGTTAGC
+
+> seq_2
+> ATCGATCGATCGAT
+
+Znak ">" oznacza nazwę sekwencji.
+
+Program odczytuje nazwę i przypisaną do niej sekwencję DNA.
+
+Następnie zapisuje je do słownika.
+
+Dodatkowo zastosowano obsługę błędów.
+
+Jeżeli plik nie istnieje, program wyświetli komunikat:
+
+"Nie znaleziono pliku"
+
+zamiast zakończyć działanie błędem.
+
+---
+
+5. FUNKCJA dlugosc_sekwencji()
+
+---
+
+Ta funkcja oblicza długość sekwencji.
+
+Długość oznacza liczbę wszystkich nukleotydów znajdujących się w sekwencji.
+
+Przykład:
+
+ATGCATGC
+
+Długość = 8
+
+---
+
+6. FUNKCJA oczysc_sekwencje()
+
+---
+
+Ta funkcja porządkuje dane.
+
+Wykonuje dwa zadania:
+
+1. Usuwa błędne sekwencje.
+2. Usuwa duplikaty.
+
+Duplikat oznacza identyczną sekwencję występującą więcej niż jeden raz.
+
+Jeżeli dwie sekwencje są takie same, program pozostawia tylko jedną z nich.
+
+Dzięki temu analiza wykonywana jest na poprawnych i unikalnych danych.
+
+---
+
+7. FUNKCJA utworz_dataframe()
+
+---
+
+Po oczyszczeniu danych program tworzy tabelę DataFrame.
+
+Dla każdej sekwencji zapisywane są:
+
+* nazwa sekwencji,
+* sekwencja DNA,
+* długość sekwencji,
+* zawartość GC.
+
+Powstaje tabela podobna do arkusza kalkulacyjnego.
+
+Dzięki temu łatwo analizować dane i tworzyć wykresy.
+
+---
+
+8. FUNKCJA dodaj_sekwencje_uzytkownika()
+
+---
+
+Program prosi użytkownika o wpisanie własnej sekwencji DNA.
+
+Przykład:
+
+ATGCGTATATATCGC
+
+Podana sekwencja zostaje:
+
+* zapisana w zmiennej,
+* dopisana do pliku FASTA,
+* dodana do słownika,
+* dodana do DataFrame.
+
+Dzięki temu użytkownik może rozszerzyć zbiór danych o własną sekwencję.
+
+---
+
+9. GŁÓWNA CZĘŚĆ PROGRAMU
+
+---
+
+Po uruchomieniu programu wykonywane są kolejne kroki:
+
+1. Użytkownik podaje własną sekwencję DNA.
+2. Program wczytuje wszystkie sekwencje z pliku.
+3. Dodaje sekwencję użytkownika.
+4. Usuwa błędne rekordy.
+5. Usuwa duplikaty.
+6. Oblicza długość sekwencji.
+7. Oblicza zawartość GC.
+8. Wyświetla wyniki na ekranie.
+9. Tworzy tabelę DataFrame.
+
+---
+
+10. WIZUALIZACJA DANYCH
+
+---
+
+Program tworzy trzy wykresy.
+
+WYKRES 1
+
+Histogram długości sekwencji.
+
+Pokazuje jak często występują sekwencje o określonej długości.
+
+WYKRES 2
+
+Wykres słupkowy zawartości GC.
+
+Każda sekwencja ma własny słupek.
+
+Im wyższy słupek, tym większa zawartość nukleotydów G i C.
+
+WYKRES 3
+
+Wykres punktowy.
+
+Pokazuje zależność pomiędzy długością sekwencji a zawartością GC.
+
+Każdy punkt reprezentuje jedną sekwencję DNA.
+
+---
+
+## PODSUMOWANIE
+
+Program umożliwia:
+
+* odczyt sekwencji DNA z pliku FASTA,
+* dodanie własnej sekwencji przez użytkownika,
+* wykrywanie błędnych danych,
+* usuwanie duplikatów,
+* obliczanie długości sekwencji,
+* obliczanie zawartości GC,
+* tworzenie tabeli DataFrame,
+* wizualizację wyników za pomocą trzech wykresów,
+* podstawową obsługę błędów.
+
+Program pokazuje praktyczne wykorzystanie języka Python w analizie danych biologicznych i bioinformatyce.
